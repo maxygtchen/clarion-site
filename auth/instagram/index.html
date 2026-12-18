@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Passes an Instagram sign-in back to the Clarion studio.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Clarion">
+  <meta property="og:title" content="Connecting Instagram · Clarion">
+  <meta property="og:description" content="Passes an Instagram sign-in back to the Clarion studio.">
+  <meta property="og:url" content="https://clarionstudio.net/auth/instagram/">
+  <meta property="og:image" content="https://clarionstudio.net/brand/icon-1024.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://clarionstudio.net/auth/instagram/">
+  <meta name="robots" content="noindex">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Connecting Instagram · Clarion</title>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="icon" href="/brand/icon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/brand/icon-180.png">
+</head>
+<body>
+  <div class="wrap">
+    <main>
+      <h1>Connecting Instagram…</h1>
+      <p class="quiet" id="note">Taking you back to Clarion.</p>
+    </main>
+  </div>
+  <script>
+    // Instagram only returns sign-ins to https pages. This page hands the result straight back to the
+    // Clarion studio, which checks it belongs to a sign-in it started. Nothing is stored or sent elsewhere.
+    (function () {
+      var query = location.search;
+      // A customer's sign-in (its state starts with "pub-") goes back to the online studio; the owner's to their Mac.
+      var studio = /[?&]state=pub-/.test(query)
+        ? "https://studio.clarionstudio.net/auth/instagram/callback"
+        : "http://localhost:8733/auth/instagram/callback";
+      if (!/[?&](code|error)=/.test(query)) {
+        document.getElementById("note").textContent = "Nothing to connect here. Start from Connect Instagram in Clarion.";
+        return;
+      }
+      history.replaceState(null, "", location.pathname);   // keep the one-time code out of history
+      location.replace(studio + query);
+    })();
+  </script>
+</body>
+</html>
